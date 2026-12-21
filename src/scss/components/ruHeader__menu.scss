@@ -1,0 +1,601 @@
+:root {
+  --menu-actived: rgb(0, 2, 12);
+  --text-shadow: black;
+  --text-black: black;
+  --text-white: white;
+  --border-lg: lightgray;
+  --border-gray: gray;
+  --nav-link-hover: rgba(255, 255, 255, 0.7);
+  --solid-white-bg: white;
+  --border-white: white;
+}
+
+.ruHeader__menu {
+  height: 60px;
+
+  &__navbar {
+    padding: 0 20px;
+    padding: 0 2rem;
+    height: 60px;
+
+    background-color: transparent;
+    transition: 0.5s ease;
+
+    &.active {
+      background-color: var(--menu-actived);
+    }
+
+    &__logo {
+      margin: auto;
+      margin-left: 0;
+      padding: 0;
+
+      width: auto;
+      height: 100%;
+
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+
+      & h1 {
+        margin: 0;
+        padding: 0px;
+        padding-top: 15px;
+
+        color: var(--text-white);
+        font-size: 30px;
+        font-size: 3rem;
+        font-family: "beatstreet";
+        text-transform: uppercase;
+        text-shadow: 1px 1px var(--text-shadow);
+        line-height: 1;
+      }
+    }
+
+    &__collapse {
+      padding: 0;
+
+      width: auto;
+      // height: 100%;
+
+      // display: flex;
+      align-items: center;
+      justify-content: flex-end;
+
+      z-index: 2;
+
+      & .navbar-nav {
+        align-items: center;
+
+        & .nav-item {
+          margin: 0 5px;
+
+          transition: 0.5s ease;
+
+          & .nav-link {
+            margin: 0;
+            padding: 5px 20px;
+
+            color: var(--text-white);
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1;
+
+            border-radius: 5px;
+            border: 2px solid transparent;
+            background-color: transparent;
+
+            // transition: .5s ease;
+
+            &.active {
+              color: var(--text-black);
+              // font-weight: 700;
+
+              border-color: var(--border-white);
+              border-right-color: var(--border-lightgrey);
+              border-bottom-color: var(--border-lightgrey);
+              background-color: var(--solid-white-bg);
+
+              &:hover {
+                color: initial;
+
+                border-right-color: var(--border-gray);
+                border-bottom-color: var(--border-gray);
+              }
+            }
+
+            &:hover {
+              color: var(--nav-link-hover);
+            }
+
+            &.flag {
+              cursor: pointer;
+              padding: 5px;
+              margin-right: 10px;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+
+              & .ruFlag {
+                display: block;
+                width: 24px;
+                height: 16px;
+                border-radius: 2px;
+                box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+              }
+              
+              &:hover {
+                color: var(--text-white);
+                opacity: 0.85;
+              }
+            }
+          }
+
+          & .nav-cv {
+            margin: 0;
+            padding: 5px;
+
+            color: var(--text-white);
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            line-height: 1;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &:hover {
+              color: var(--nav-link-hover);
+            }
+
+            & i {
+              font-size: 20px;
+              line-height: 1;
+            }
+          }
+        }
+      }
+    }
+
+    &__toggler {
+      padding: 0;
+
+      height: 100%;
+      width: auto;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      & .navbar-toggler {
+        padding: 4px 10px;
+
+        // border: 1px solid var(--border-white);
+        box-shadow: none !important;
+        // transition: .5s ease;
+
+        &.collapsed {
+          & .navbar-toggler-icon {
+            background-image: url("../assets/img/icon-menu.svg");
+          }
+        }
+
+        &-icon {
+          width: 25px;
+          height: 25px;
+          background-image: url("../assets/img/icon-menu-closed.svg");
+        }
+      }
+    }
+
+    &__colorScheme {
+      padding: 0;
+      position: relative;
+
+      width: auto;
+      height: 100%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      & input {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+        visibility: hidden;
+
+        &:checked {
+          & ~ label {
+            // background-color: var(--border-gray);
+            // border-color: var(--border-gray)
+
+            & span {
+              left: calc(100% - 21px);
+
+              & .sun {
+                display: none;
+              }
+
+              & .moon {
+                display: block;
+              }
+            }
+          }
+        }
+      }
+
+      & label {
+        margin: 0;
+        padding: 0;
+
+        display: block;
+        height: 19px;
+        width: 45px;
+        position: relative;
+
+        border-radius: 20px;
+        border: 1.5px solid var(--border-gray);
+        background-color: var(--border-gray);
+        box-sizing: content-box;
+
+        cursor: pointer;
+        user-select: none;
+
+        transition: 0.5s ease;
+
+        & span {
+          margin: auto;
+
+          width: 22px;
+          height: 22px;
+
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          position: absolute;
+          top: 0;
+          left: calc(0% - 1px);
+          bottom: 0;
+
+          background-color: var(--solid-white-bg);
+          border-radius: 100%;
+
+          transition: 0.5s ease;
+
+          & i {
+            color: #ffc107;
+            font-size: 16px;
+            text-shadow: 0px 1px 0px var(--border-gray);
+
+            transition: 0.5s ease;
+
+            &.sun {
+              display: block;
+            }
+
+            &.moon {
+              display: none;
+              font-size: 12px;
+            }
+          }
+        }
+      }
+    }
+
+    &__drawerHeader,
+    &__drawerFooter,
+    &__navIndex,
+    &__navArrow {
+      display: none;
+    }
+
+    &__backdrop {
+      display: none;
+    }
+
+    @media (max-width: 991px) {
+      position: relative;
+
+      &__logo {
+        order: 2;
+        margin: auto !important;
+      }
+
+      &__toggler {
+        order: 1;
+      }
+
+      &__colorScheme {
+        padding: 0 1rem;
+        order: 3;
+      }
+
+      &__backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        // The navbar keeps a transform (animate.css), so "fixed" is relative to it:
+        // force the full viewport size explicitly
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        z-index: 999;
+
+        background-color: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+
+        &.is-open {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+        }
+      }
+
+      &__collapse {
+        order: 4;
+        padding: 0;
+
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+
+        width: 78%;
+        max-width: 320px;
+        height: 100vh !important;
+        height: 100dvh !important;
+        overflow-y: auto;
+
+        background-color: var(--menu-actived);
+        border-right: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s ease;
+
+        &.is-open,
+        &.show {
+          transform: translateX(0);
+          visibility: visible;
+        }
+
+        & .ruHeader__menu__navbar__drawerHeader {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          min-height: 60px;
+          padding: 0 18px;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+
+          &__brand {
+            color: var(--text-white);
+            font-family: "beatstreet";
+            font-size: 24px;
+            text-transform: uppercase;
+            line-height: 1;
+            padding-top: 8px;
+          }
+
+          &__close {
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            color: var(--text-white);
+            font-size: 18px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+
+            &:hover,
+            &:focus-visible {
+              background-color: rgba(255, 255, 255, 0.12);
+              border-color: var(--border-white);
+              outline: none;
+            }
+          }
+        }
+
+        & .navbar-nav {
+          align-items: stretch;
+          width: 100%;
+          padding: 8px 0;
+
+          & .nav-item {
+            margin: 0;
+
+            &.-desktopOnly {
+              display: none;
+            }
+
+            & .nav-link {
+              padding: 16px 20px !important;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 12px;
+
+              font-size: 16px;
+              font-weight: 600;
+              color: rgba(255, 255, 255, 0.8);
+
+              border-radius: 0;
+              border: none !important;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+              border-left: 3px solid transparent !important;
+              background-color: transparent;
+              transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+              & .ruHeader__menu__navbar__navIndex {
+                display: inline-block;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                color: rgba(255, 255, 255, 0.45);
+                margin-right: 10px;
+              }
+
+              & .ruHeader__menu__navbar__navLabel {
+                flex: 1;
+              }
+
+              & .ruHeader__menu__navbar__navArrow {
+                display: inline-block;
+                font-size: 12px;
+                opacity: 0;
+                transition: opacity 0.2s ease;
+              }
+
+              &:hover {
+                color: var(--text-white);
+                background-color: rgba(255, 255, 255, 0.06);
+              }
+
+              &.active {
+                color: var(--text-white);
+                font-weight: 700;
+                background-color: rgba(255, 255, 255, 0.1);
+                border-left-color: var(--border-white) !important;
+
+                & .ruHeader__menu__navbar__navIndex {
+                  color: var(--text-white);
+                }
+
+                & .ruHeader__menu__navbar__navArrow {
+                  opacity: 1;
+                }
+              }
+            }
+          }
+        }
+
+        & .ruHeader__menu__navbar__drawerFooter {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin-top: auto;
+          padding: 18px 20px 22px;
+          border-top: 1px solid rgba(255, 255, 255, 0.14);
+
+          &__cv {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px 16px;
+
+            color: #0e1621;
+            background-color: var(--solid-white-bg);
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+
+            &:hover,
+            &:focus-visible {
+              opacity: 0.9;
+              color: #0e1621;
+            }
+          }
+
+          &__lang {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+
+            & button {
+              padding: 9px 12px;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              gap: 8px;
+              background: transparent;
+              border: none;
+              color: rgba(255, 255, 255, 0.65);
+              font-size: 13px;
+              font-weight: 700;
+              letter-spacing: 0.06em;
+              cursor: pointer;
+              transition: background-color 0.2s ease, color 0.2s ease;
+
+              & .ruFlag {
+                display: block;
+                width: 18px;
+                height: 12px;
+                border-radius: 1px;
+                box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+              }
+
+              &:last-child {
+                border-left: 1px solid rgba(255, 255, 255, 0.25);
+              }
+
+              &.is-active {
+                background-color: rgba(255, 255, 255, 0.18);
+                color: var(--text-white);
+              }
+
+              &:hover:not(.is-active) {
+                background-color: rgba(255, 255, 255, 0.08);
+                color: var(--text-white);
+              }
+            }
+          }
+
+          &__meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 4px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+
+            &__social {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+
+              & a {
+                color: rgba(255, 255, 255, 0.75);
+                font-size: 16px;
+                text-decoration: none;
+
+                &:hover {
+                  color: var(--text-white);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    @media (max-width: 650px) {
+      &__logo {
+        & h1 {
+          font-size: 4rem;
+        }
+      }
+    }
+  }
+}

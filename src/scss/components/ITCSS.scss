@@ -1,0 +1,36 @@
+/* ('Inverted Triangle CSS')
+Settings, Tools, Generic, Base, Objects, Components, Trumps */
+
+
+@font-face {
+  font-family: 'beatstreet';
+  src: url('../assets/fonts/beatstreet.ttf');
+  font-display: swap;
+}
+
+// @font-face {
+//   font-family: 'Raleway';
+//   src: url('../assets/fonts/Raleway-VariableFont_wght.ttf');
+// }
+
+// Raleway: loaded with <link> in public/index.html (faster than @import)
+
+@keyframes moveTwinkling {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: -10000px 5000px;
+    }
+}
+
+@keyframes loading {
+
+  to {
+    transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+
+

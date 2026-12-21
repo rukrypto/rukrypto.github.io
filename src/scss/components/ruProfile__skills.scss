@@ -1,0 +1,184 @@
+:root{
+	--resume-box-shadow: rgb(0 0 0 / 20%);;
+	--text-shadow: black;
+	--solid-white-bg: white;
+	--border-gray: gray;
+	--border-lightgray: lightgray;
+}
+
+.ruProfile__skills {
+	// padding: 20px;
+	padding: 0;
+	margin: 15px 10px;
+	margin-right: 0;
+
+	height: auto;
+	width: calc(50% - 10px);
+	max-width: 520px;
+
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	// Same height as the information column: spread the rows so both end aligned
+	align-self: stretch;
+	align-content: space-between;
+
+
+	&__title {
+		padding: 15px;
+		margin: 0 0 20px;
+		
+		width: 100%;
+
+		font-size: 25px;
+		font-size: 2.5rem;
+
+		font-weight: 600;
+		text-align: center;
+		// text-shadow: 1px 1px var(--text-shadow);
+		line-height: 1;
+
+		background-color: var(--solid-white-bg);
+    box-shadow: 1px 1px 5px var(--resume-box-shadow);
+	}
+
+	&__item {
+		margin: 0 0 20px;
+		padding: 10px 8px; // narrower sides so labels like "GitHub Copilot" fit in one line
+
+		width: 25%;
+		max-width: 130px;
+		height: 100px;
+		// min-height: 100px;
+
+		display: flex;
+		// align-items: center;
+		justify-content: center;
+		flex-direction: column;
+
+		border: 1px solid var(--border-lightgray);
+		border-top: 0px;
+		border-bottom: 2px solid var(--border-gray);
+
+		// filter: grayscale(100%);
+		// transition: 0.5s;
+    transition-timing-function: ease;
+
+		background-color: white;
+    // box-shadow: 1px 1px 5px var(--resume-box-shadow);
+
+    & img, & p {
+			filter: grayscale(100%);
+
+			background-color: transparent;
+
+			transition: 0.5s;
+			transition-timing-function: ease;
+    }
+
+		&:hover {
+			// filter: grayscale(0%);
+
+			& img, & p {
+				filter: grayscale(0%);
+			}
+		}
+
+		// Next.js and MCP logos are pure black: grayscale has no effect, so fade them to the same gray as the rest
+		&.-nextjs img, &.-mcp img {
+			filter: opacity(0.55);
+		}
+
+		&.-nextjs:hover img, &.-mcp:hover img {
+			filter: none;
+		}
+
+		&:nth-child(4n+2) {
+			border-left: 0px;
+		}
+
+		&:nth-child(4n+5) {
+			border-right: 0px;
+		}
+
+		// Last row (4 per row): no bottom margin so it ends aligned with the column
+		&:nth-last-child(-n+4) {
+			margin-bottom: 0;
+		}
+
+		// Same box for every logo + room for 2-line labels, so icons and text keep the same spacing
+		&__figure {
+			flex: 1 1 auto;
+			min-height: 0;
+
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			&__image {
+				height: 42px;
+				width: auto;
+				max-width: 100%;
+				object-fit: contain;
+			}
+		}
+
+		&__description {
+			flex: 0 0 28px;
+
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			& p {
+				margin: 0;
+
+				font-size: 13px;
+				font-weight: 700;
+				text-align: center;
+				line-height: 1;
+			}
+		}
+	}
+
+	@media (max-width: 991px) {
+		margin-left: 0;
+		width: 100%;
+	}
+
+	@media (max-width: 500px) {
+
+		& .ruProfile__skills {
+
+			&__item {
+				width: 33.33%;
+				border: 1px solid var(--border-lightgray)!important;
+				border-top: 0px!important;
+				border-bottom: 2px solid var(--border-gray)!important;
+
+				// 3 per row: only the last 3 items are the last row
+				&:nth-last-child(-n+4) { margin-bottom: 20px; }
+				&:nth-last-child(-n+3) { margin-bottom: 0; }
+			}
+		}
+	}
+
+	@media (max-width: 400px) {
+
+		& .ruProfile__skills {
+
+			&__item {
+				width: 50%;
+
+				// 2 per row: only the last 2 items are the last row
+				&:nth-last-child(-n+3) { margin-bottom: 20px; }
+				&:nth-last-child(-n+2) { margin-bottom: 0; }
+			}
+		}
+	}
+}
+
+// Courses expanded: the information column grows a lot, don't spread the skills rows
+.row:has(.collapseButton.active) > .ruProfile__skills {
+	align-content: flex-start;
+}
